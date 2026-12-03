@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema Web de Gestão Acadêmica | Faculdade IDE</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/theme.css" />
+</head>
+<body class="auth-locked">
+  <div class="app-shell" id="appShell">
+    <!-- Sidebar Institucional Expansiva -->
+    <aside class="sidebar" id="sidebar" aria-label="Menu principal do Sistema Web de Gestão Acadêmica da Faculdade IDE">
+      <div class="sidebar-head">
+        <div class="brand">
+          <img src="assets/img/logo-ide-claro.png" alt="Faculdade IDE" class="brand-full" />
+          <img src="assets/img/favicon-claro.png" alt="Faculdade IDE" class="brand-mini" />
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle" title="Colapsar menu (Ctrl+B)" aria-label="Alternar menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+      </div>
+
+      <nav class="nav-menu" id="navMenu">
+        <div class="nav-section">
+          <span class="nav-section-label">Principal</span>
+          <button class="nav-item active" data-view="dashboard" data-tooltip="Painel Executivo">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
+            <span class="nav-label">Painel Executivo</span>
+          </button>
+          <button class="nav-item" data-view="cronograma" data-tooltip="Cronograma de Módulos">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></span>
+            <span class="nav-label">Cronograma de Módulos</span>
+          </button>
+          <button class="nav-item" data-view="unidades" data-tooltip="Unidades">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6M9 11h.01M15 11h.01"/></svg></span>
+            <span class="nav-label">Unidades</span>
+          </button>
+          <button class="nav-item" data-view="docentes" data-tooltip="Docentes Responsáveis">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span>
+            <span class="nav-label">Docentes Responsáveis</span>
+          </button>
+          <button class="nav-item" data-view="professores" data-tooltip="Professores por Curso">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.2 2.7 3 6 3s6-1.8 6-3v-4.5"/></svg></span>
+            <span class="nav-label">Professores por Curso</span>
+          </button>
+          <button class="nav-item" data-view="alunos" data-tooltip="Alunos">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-4 3.2-6 7-6s6.4 2 7 6"/></svg></span>
+            <span class="nav-label">Alunos</span>
+          </button>
+          <button class="nav-item" data-view="praticas" data-tooltip="Práticas em Serviços">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg></span>
+            <span class="nav-label">Práticas em Serviços</span>
+          </button>
+          <button class="nav-item" data-view="mapa" data-tooltip="Mapa de Conexões">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg></span>
+            <span class="nav-label">Mapa de Conexões</span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <span class="nav-section-label">Operação</span>
+          <button class="nav-item" data-view="compliance" data-tooltip="Compliance D-20">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3h6v3H9zM9 14l2 2 4-4"/></svg></span>
+            <span class="nav-label">Compliance D-20</span>
+          </button>
+          <button class="nav-item" data-view="repasse" data-tooltip="Repasse às Coordenações" data-admin-only hidden>
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+            <span class="nav-label">Repasse às Coordenações</span>
+          </button>
+          <button class="nav-item" data-view="orcamento" data-tooltip="Orçamento & Insumos" data-admin-only hidden>
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-1z"/><circle cx="16" cy="14" r="1.2"/></svg></span>
+            <span class="nav-label">Orçamento &amp; Insumos</span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <span class="nav-section-label">Recursos</span>
+          <button class="nav-item" data-view="repositorio" data-tooltip="Documentos & Templates">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+            <span class="nav-label">Documentos &amp; Templates</span>
+          </button>
+        </div>
+
+        <div class="nav-section" data-admin-only hidden>
+          <span class="nav-section-label">Administração</span>
+          <button class="nav-item" data-view="usuarios" data-tooltip="Usuários e Acessos" data-admin-only hidden>
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+            <span class="nav-label">Usuários e Acessos</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-inner">
+          <strong>Pós-Graduação em Saúde</strong>
+          <small>Sede Pina · Recife/PE</small>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Área Principal -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-head">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="topbar-title">
+            <h2 id="pageTitle">Painel Executivo</h2>
+            <p id="pageSubtitle">Monitoramento de prazos (D-90, D-60, D-30, D-20) e aderência ao PPC</p>
+          </div>
+        </div>
+        <div class="topbar-controls">
+          <span id="dbStatusBadge" class="badge badge-info status-live">Conectando ao Supabase...</span>
+          <button class="btn btn-outline btn-sm" id="btnAdminMode" title="Alternar entre visão administrador e visão normal" hidden>Modo Admin: ON</button>
+          <div class="control-group">
+            <label for="unidadeFilter">Unidade:</label>
+            <select id="unidadeFilter"><option value="TODAS">Todas as unidades</option></select>
+          </div>
+          <div class="control-group">
+            <label for="cursoFilter">Curso:</label>
+            <select id="cursoFilter">
+              <option value="TODOS">Todos os Cursos</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="dataReferencia">Data base:</label>
+            <input type="date" id="dataReferencia" />
+          </div>
+          <div class="user-chip" id="userChip">
+            <div class="avatar sm" id="userAvatar">?</div>
+            <div class="user-info"><strong id="userName"></strong><span id="userRole"></span></div>
+            <button class="btn btn-outline btn-sm" id="btnLogout" title="Sair">Sair</button>
+          </div>
+          <button class="btn btn-outline" id="btnResetDemo" title="Recarregar dados do Supabase">Sincronizar</button>
+        </div>
+      </header>
+
+      <section id="viewContainer" class="view-container"></section>
+    </main>
+  </div>
+
+  <!-- Modal de Disparo de Alertas -->
+  <div class="modal-backdrop hidden" id="alertModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalAlertTitle">Pré-visualização de Notificação</h3>
+        <button class="modal-close" data-close="alertModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert-meta" id="modalAlertMeta"></div>
+        <div class="tabs-inline">
+          <button class="tab-btn active" data-channel="whatsapp">WhatsApp Docente</button>
+          <button class="tab-btn" data-channel="email">E-mail Institucional + Cópia Coordenação</button>
+        </div>
+        <textarea id="modalAlertText" rows="12" readonly></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-close="alertModal">Fechar</button>
+        <button class="btn btn-primary" id="btnSimularEnvio">Disparar Agora & Registrar Log</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Solicitação de Materiais -->
+  <div class="modal-backdrop hidden" id="materialModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Nova Solicitação de Insumos / Equipamentos Práticos</h3>
+        <button class="modal-close" data-close="materialModal">&times;</button>
+      </div>
+      <form id="formMaterial" class="modal-body">
+        <div class="form-group">
+          <label for="matModuloSelect">Módulo / Curso:</label>
+          <select id="matModuloSelect" required></select>
+        </div>
+        <div class="form-group">
+          <label for="matDescricao">Descrição do Material ou Equipamento (Planilha IDE):</label>
+          <input type="text" id="matDescricao" placeholder="Ex: Kit de sutura cirúrgica + manequim de via aérea" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="matValor">Valor Total Estimado (R$):</label>
+            <input type="number" id="matValor" min="1" step="0.01" placeholder="1500.00" required />
+          </div>
+          <div class="form-group">
+            <label for="matPrevisto">Previsto no Projeto Orçamentário?</label>
+            <select id="matPrevisto">
+              <option value="sim">Sim (Dentro do escopo)</option>
+              <option value="nao">Não (Item extra solicitado pelo docente)</option>
+            </select>
+          </div>
+        </div>
+        <div id="budgetLiveFeedback" class="budget-feedback"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close="materialModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Submeter à Validação de Teto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <input type="file" id="inputFotoDocente" accept="image/png, image/jpeg, image/webp" hidden />
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="src/config/constants.js"></script>
+  <script src="src/services/alertEngine.js"></script>
+  <script src="src/services/supabaseClient.js"></script>
+  <script src="src/services/store.js"></script>
+  <script src="src/services/auth.js"></script>
+  <script src="src/ui/editor.js"></script>
+  <script src="src/views/calendario.js"></script>
+  <script src="src/views/unidades.js"></script>
+  <script src="src/views/professores.js"></script>
+  <script src="src/views/alunos.js"></script>
+  <script src="src/views/praticas.js"></script>
+  <script src="src/views/repasse.js"></script>
+  <script src="src/views/usuarios.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
